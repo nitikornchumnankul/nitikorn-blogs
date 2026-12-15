@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   NITIKORN LABS — "Archival Paper & Prussian Ink" Design System
+   Calibrated to WCAG AA/AAA for long-form technical & institutional reading.
+   Zero neon glow, zero void black, strict 1px architectural hairlines.
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #F9F8F4;
+  --bg-surface: #FFFFFF;
+  --bg-well: #F1EFE8;
+  --border-hairline: #E2DFD7;
+
+  --ink-primary: #141413;
+  --ink-secondary: #4A4945;
+  --ink-muted: #6E6C65;
+
+  --accent-editorial: #9E2A2B;
+  --accent-protocol: #1D4E5F;
+  --accent-patron: #7C5A1E;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #131416;
+  --bg-surface: #1B1D20;
+  --bg-well: #0F1012;
+  --border-hairline: #2A2D32;
+
+  --ink-primary: #ECEAE4;
+  --ink-secondary: #B0ADA5;
+  --ink-muted: #85837C;
+
+  --accent-editorial: #E07A5F;
+  --accent-protocol: #5DA9B8;
+  --accent-patron: #C9A45C;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-well: var(--bg-well);
+  --color-hairline: var(--border-hairline);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-editorial: var(--accent-editorial);
+  --color-protocol: var(--accent-protocol);
+  --color-patron: var(--accent-patron);
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Editorial prose discipline */
+.prose-editorial {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.68;
+  color: var(--ink-primary);
+  hanging-punctuation: first;
+}
+
+@media (max-width: 767px) {
+  .prose-editorial {
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+  }
+}
+
+.prose-editorial p + p {
+  margin-top: 1.5rem;
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Classic print double-rule for the Graceful Depth Paywall plate */
+.print-double-rule-top {
+  border-top: 1px solid var(--ink-primary);
+  position: relative;
+}
+
+.print-double-rule-top::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border-hairline);
+}
+
+/* Subtle custom scrollbars for code wells and wide tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
